@@ -24,10 +24,11 @@ VS Code) with nothing more. This skill installs what is needed from the codested
      When they match, ask whether to reinstall anyway; on no, skip to step 5. To update the
      plugin too: `claude plugin marketplace update claudecast && claude plugin update
      claudecast@claudecast`, then `/reload-plugins` (in Claude desktop: start a new session).
-2. **Get the repo** into `~/.local/share/claudecast/src`: when it exists, `git -C
-   ~/.local/share/claudecast/src remote set-url origin https://github.com/codested/claudecast.git`
-   (older installs cloned it from elsewhere), then `git -C ~/.local/share/claudecast/src pull
-   --ff-only`; else `gh repo clone codested/claudecast
+2. **Get the repo** into `~/.local/share/claudecast/src`. When it exists and `git -C
+   ~/.local/share/claudecast/src remote get-url origin` contains `codested/claudecast`, run `git
+   -C ~/.local/share/claudecast/src pull --ff-only`. When the origin is anything else (older
+   installs came from a repo with unrelated history), delete the folder and clone it as below;
+   settings live in `~/.config/claudecast`, not there. When it does not exist, `gh repo clone codested/claudecast
    ~/.local/share/claudecast/src`. Without gh: `git clone https://github.com/codested/claudecast.git
    ~/.local/share/claudecast/src`.
 3. **Run `install.sh`** from that folder, with a 10-minute timeout. On Apple Silicon it

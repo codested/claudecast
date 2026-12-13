@@ -1,0 +1,32 @@
+#!/bin/sh
+# Blocks a commit that would add a secret. Installed by `mise install` — the postinstall hook
+# in mise.toml points core.hooksPath here — or by `mise run hooks`.
+#
+# Staged content only, so it is fast and cannot be tripped by build output. CI scans the same
+# commits again after the push; this is the copy that saves you the force-push.
+set -eu
+
+# git runs hooks with its own environment, and a GUI client's is often minimal. Skipping loudly
+# beats failing a commit over a PATH problem — CI is the gate, this is the early warning.
+if ! command -v mise > /dev/null 2>&1; then
+  echo "pre-commit: mise not on PATH, so the secret scan did NOT run. See README.md#working-on-claudecast." >&2
+  exit 0
+fi
+
+if ! mise exec -- gitleaks git --staged --redact --no-banner .; then
+  cat >&2 <<'MSG'
+
+pre-commit: a staged change looks like a secret.
+
+If it is one, do not commit it: claudecast needs no secrets in the repo. Settings that are yours
+belong in ~/.config/claudecast/config.toml, which never leaves your machine.
+
+If it is not one, the fix depends on which:
+  - a test fixture or example         -> append `# gitleaks:allow` to the line
+  - a generated path                  -> add the path to .gitleaks.toml
+  - already public, already committed  -> .gitleaksignore, with a comment saying why
+
+To bypass once, knowing what you are doing:  git commit --no-verify
+MSG
+  exit 1
+fi

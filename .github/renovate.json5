@@ -1,0 +1,13 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended", "group:all"],
+  customManagers: [
+    {
+      // CI installs Claude Code by an npm version in a run step, which no built-in manager reads.
+      customType: "regex",
+      managerFilePatterns: ["/^\\.github/workflows/.+\\.ya?ml$/"],
+      matchStrings: ["npm install --global (?<depName>@anthropic-ai/claude-code)@(?<currentValue>[0-9.]+)"],
+      datasourceTemplate: "npm",
+    },
+  ],
+}

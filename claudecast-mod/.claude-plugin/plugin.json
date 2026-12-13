@@ -1,0 +1,9 @@
+{
+  "name": "claudecast",
+  "version": "0.9.0",
+  "description": "Speaks what needs you through the local ttsd daemon, in a claudecast-pty terminal or Claude desktop. /claudecast:setup installs it, /claudecast:settings picks voices",
+  "author": {
+    "name": "codested"
+  },
+  "types": "./types/index.d.ts"
+}

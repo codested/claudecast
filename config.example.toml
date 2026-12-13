@@ -1,0 +1,37 @@
+# Copy to ~/.config/claudecast/config.toml and keep only what you change. Speakers, speeds, gain,
+# chime, session_pause and background apply with `claudecast reload`; the rest needs `mise run daemon:restart`.
+port = 7789
+# qwen3-mlx or ming (Apple Silicon, have moods) or kokoro (any CPU, no moods; Kokoro speaker names).
+# ming has us_emma, uk_charlotte and uk_george, and seven emotions for the moods.
+voice = "qwen3-mlx"
+model = "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-bf16"
+ming_model = "mlx-community/Ming-3.0-tts-0.5B-8bit"
+# `claudecast voices` lists the speakers; qwen3-mlx has serena, vivian, uncle_fu, ryan, aiden,
+# ono_anna, sohee, eric and dylan (eric and dylan carry a Sichuan and a Beijing accent).
+speaker_current = "sohee"
+speaker_background = "eric"
+language = "English"
+speed = 1.35
+speed_background = 1.55
+# Volume multiplier; samples above full scale are clipped.
+gain = 4.0
+# false: only the session you look at speaks (urgent lines still do); the others wait for you.
+background = true
+background_max_sentences = 1
+background_max_words = 12
+# macOS bundle ids of the terminal apps; install.sh writes the one it ran in.
+focus_apps = ["dev.zed.Zed"]
+chime = true
+session_pause = 0.4
+# A locked screen counts as away at once; this catches a screen left unlocked.
+away_after_seconds = 1800
+duck_apps = ["Spotify", "Music"]
+duck_level = 0.3
+
+[moods]
+# Override or add a mood: the text is the style instruction the voice model gets.
+# urgent = "Serious and urgent, slightly alarmed."
+
+[pronounce]
+# Respell a word the voice gets wrong; matched whole-word, any case.
+# mise = "meez"

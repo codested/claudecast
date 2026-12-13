@@ -1,0 +1,65 @@
+# Tasks for working on claudecast. Installing for daily use is ./install.sh, or /claudecast:setup.
+
+[tools]
+gitleaks = "8.30.1"
+
+# `mise install` is the setup step, so it is also what turns the secret scan on.
+[hooks]
+postinstall = "git config core.hooksPath .githooks"
+
+[tasks.install]
+description = "Install or update ttsd and claudecast-pty from this checkout; keeps the config"
+run = "./install.sh"
+
+[tasks."daemon:restart"]
+description = "Restart ttsd, e.g. after changing ~/.config/claudecast/config.toml"
+run = '''
+if [ "$(uname -s)" = Darwin ]; then launchctl kickstart -k gui/$(id -u)/dev.codested.claudecast-ttsd
+else systemctl --user restart claudecast-ttsd.service; fi
+'''
+
+[tasks."daemon:logs"]
+description = "Follow the ttsd log"
+run = '''
+if [ "$(uname -s)" = Darwin ]; then tail -f ~/Library/Logs/claudecast-ttsd.log
+else journalctl --user -u claudecast-ttsd -f; fi
+'''
+
+[tasks."plugin:dev"]
+description = "Install the voice mod from this checkout instead of GitHub, to try changes"
+run = [
+  "claude plugin marketplace add {{config_root}} || true",
+  "claude plugin install claudecast@claudecast",
+]
+
+[tasks."plugin:update"]
+description = "Copy claudecast-mod/ into the plugin cache again; bump its version first or nothing changes"
+run = [
+  "claude plugin marketplace update claudecast",
+  "claude plugin update claudecast@claudecast",
+]
+
+[tasks.test]
+description = "Run every component's tests"
+run = [
+  "uv run --project claudecast-ttsd pytest -q claudecast-ttsd/tests",
+  "cd claudecast-pty && go vet ./... && go test ./...",
+  "scripts/versions.sh check",
+  "claude plugin test claudecast-mod",
+]
+
+[tasks.voices]
+description = "Render every mood for the configured voices into voice-test/"
+run = "uv run --project claudecast-ttsd python claudecast-ttsd/scripts/voice_test.py"
+
+[tasks.bump]
+description = "Set the plugin and daemon version, e.g. mise run bump 0.8.0"
+run = "scripts/versions.sh bump"
+
+[tasks."versions:check"]
+description = "Fail when the plugin and daemon versions differ"
+run = "scripts/versions.sh check"
+
+[tasks.hooks]
+description = "Turn on the pre-commit secret scan, if mise install did not"
+run = "git config core.hooksPath .githooks"

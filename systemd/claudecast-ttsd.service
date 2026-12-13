@@ -1,0 +1,12 @@
+[Unit]
+Description=claudecast speech daemon for Claude Code
+
+[Service]
+ExecStart=__TTS_DIR__/claudecast-ttsd/.venv/bin/claudecast-ttsd
+Environment=HF_HUB_OFFLINE=1
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

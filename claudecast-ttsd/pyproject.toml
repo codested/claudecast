@@ -1,0 +1,35 @@
+[project]
+name = "claudecast-ttsd"
+version = "0.9.0"
+description = "Local Qwen3-TTS speech daemon for Claude Code sessions"
+authors = [
+    { name = "codested" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-audio[tts]==0.6.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy==2.5.4",
+    "pylibrb==0.1.2",
+    "pyobjc-framework-mediaplayer==13.0; sys_platform == 'darwin'",
+    "sounddevice==0.5.6",
+]
+
+[project.optional-dependencies]
+# The CPU voice, for machines without Apple Silicon.
+kokoro = ["kokoro-onnx==0.6.1"]
+
+[project.scripts]
+claudecast-ttsd = "ttsd:main"
+claudecast = "ttsd.ctl:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "ttsd"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

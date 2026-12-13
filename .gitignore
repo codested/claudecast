@@ -1,0 +1,5 @@
+voice-test/
+claudecast-pty/bin/
+.venv/
+__pycache__/
+.pytest_cache/

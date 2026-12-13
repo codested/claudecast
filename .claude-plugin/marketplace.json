@@ -1,0 +1,13 @@
+{
+  "name": "claudecast",
+  "owner": {
+    "name": "codested"
+  },
+  "plugins": [
+    {
+      "name": "claudecast",
+      "source": "./claudecast-mod",
+      "description": "Speaks what needs you through the local ttsd daemon; /claudecast:setup installs it"
+    }
+  ]
+}
